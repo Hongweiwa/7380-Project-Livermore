@@ -85,6 +85,52 @@ def csv_units(path, category, stats):
             yield answer, label, dict(locator=f"CSV record {number}", question=question, fields=fields)
 
 
+CATEGORIES = ("Personal Life", "Strategy Development", "Timing", "Risk Management",
+              "Adaptability", "Psychology")
+
+
+def category_words(value):
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def named_categories(value):
+    words = " " + category_words(value) + " "
+    return {c for c in CATEGORIES if " " + c.casefold() + " " in words}
+
+
+def markdown_category(path, text, override):
+    """Read document declarations before considering the title and filename."""
+    if override and override.casefold() != "uncategorized":
+        return next((c for c in CATEGORIES if c.casefold() == category_words(override)), override)
+
+    declared, titles = set(), []
+    heading = re.search(r"^#\s+(.+)$", text, re.M)
+    if heading:
+        titles.append(heading[1])
+    # Limit inference to document metadata. Body discussions can mention other topics.
+    header = re.split(r"^#{2,6}[ \t]+", text, maxsplit=1, flags=re.M)[0]
+    for raw in header.splitlines():
+        line = raw.strip().strip("- \t").replace("*", "").replace("`", "")
+        field = re.fullmatch(r"([\w -]+?)\s*[:·=]\s*(.+)", line)
+        if not field:
+            continue
+        key, value = category_words(field[1]), field[2]
+        if key in {"category", "knowledge category", "label", "labels", "target category"}:
+            matches = named_categories(value)
+            if not matches:
+                raise ValueError(f"Unrecognized category in {path.name}. Specify --category.")
+            declared.update(matches)
+        elif key == "title":
+            titles.append(value)
+    inferred = named_categories(path.stem)
+    for title in titles:
+        inferred.update(named_categories(title))
+    choices = declared or inferred
+    if len(choices) != 1:
+        raise ValueError(f"Missing or ambiguous category in {path.name}. Specify --category.")
+    return next(iter(choices))
+
+
 def units(path, category, stats):
     suffix = path.suffix.lower()
     if suffix == ".csv":
@@ -98,6 +144,8 @@ def units(path, category, stats):
                 stats["pages_without_text"] += 1
     elif suffix in {".md", ".markdown", ".txt"}:
         text = path.read_text(encoding="utf-8-sig")
+        if suffix != ".txt":
+            category = markdown_category(path, text, category)
         # Keep headings with their sections and preserve paragraph boundaries.
         pattern = r"^#{1,6}[ \t]+(.+)$" if suffix != ".txt" else r"(?!)"
         headings = list(re.finditer(pattern, text, re.M))
@@ -149,9 +197,13 @@ def inventory(client):
             return
 
 
+def content_id(category, text):
+    return "incremental_" + digest(json.dumps([category, text], ensure_ascii=False))
+
+
 def payload_for(category, text, sources):
     sources.sort(key=lambda s: (s["source_id"], s["locator"], s["part"]))
-    key = "incremental_" + digest(json.dumps([category, text], ensure_ascii=False))
+    key = content_id(category, text)
     first = sources[0]
     heading = first.get("question") or first.get("heading") or first["source_file"]
     payload = dict(managed_by=OWNER, chunk_id=key, category=category, text=text,
@@ -200,8 +252,13 @@ def sync(client, paths, incoming, stats):
         payload = payload_for(*key, sources)
         pid = point_id(payload["chunk_id"])
         if old:
+            # A payload-only correction retains the original Uncategorized point ID.
+            # Keep that identity on subsequent imports, including citation updates.
             if old.id != pid:
-                raise ValueError("Managed content hash mismatch")
+                if old.payload["chunk_id"] != content_id("Uncategorized", key[1]):
+                    raise ValueError("Managed content hash mismatch")
+                payload["chunk_id"] = old.payload["chunk_id"]
+                pid = old.id
             if old.payload["sources"] == payload["sources"]:
                 stats["unchanged"] += 1
             else:
@@ -246,7 +303,7 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     add = commands.add_parser("upsert", aliases=["add", "update"])
     add.add_argument("files", type=Path, nargs="+")
-    add.add_argument("--category", default="Uncategorized", help="Fallback when a CSV row has no category")
+    add.add_argument("--category", default="Uncategorized", help="Override Markdown category detection, label PDF/TXT, or fill missing CSV categories")
     add.add_argument("--exclude", type=Path, action="append", default=[], help="Skip a file or directory")
     commands.add_parser("remove").add_argument("files", type=Path, nargs="+")
     commands.add_parser("list")
