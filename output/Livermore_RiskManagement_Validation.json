@@ -1,0 +1,1418 @@
+{
+  "source_title": "Reminiscences of a Stock Operator",
+  "author": "Edwin Lefèvre",
+  "edition": 2008,
+  "source_file": "/Users/wanghongwei/Desktop/7380Project/Reminiscences of a Stock Operator 2008.pdf",
+  "source_sha256": "7c34e45d7363f0fb399f22cde80cc4310a1058a7179391f4a6a5b841af2ff0d6",
+  "source_pdf_pages": 348,
+  "project_subject": "Jesse Livermore",
+  "attribution": "The dataset uses Livermore for the trader in Edwin Lefèvre’s fictionalized account. Historical details are attributed to the book.",
+  "generation_method": "Full-book extraction and chapter/page risk screening, complete cited-page review, source-grounded authoring and manual revision; Python serialization and validation",
+  "external_sources_used": false,
+  "rows": 120,
+  "label": "Risk Management",
+  "encoding": "UTF-8 without BOM",
+  "question_types": {
+    "Conceptual": 25,
+    "Explanatory": 25,
+    "Historical case study": 20,
+    "Scenario-based": 20,
+    "Comparative": 15,
+    "Mistakes and lessons": 15
+  },
+  "difficulty": {
+    "Basic": 22,
+    "Intermediate": 58,
+    "Advanced": 40
+  },
+  "chapter_coverage": {
+    "I": 4,
+    "II": 4,
+    "III": 5,
+    "IV": 2,
+    "V": 4,
+    "VI": 1,
+    "VII": 6,
+    "VIII": 5,
+    "IX": 4,
+    "X": 9,
+    "XI": 6,
+    "XII": 8,
+    "XIII": 3,
+    "XIV": 11,
+    "XV": 8,
+    "XVI": 2,
+    "XVII": 7,
+    "XVIII": 4,
+    "XIX": 3,
+    "XX": 2,
+    "XXI": 7,
+    "XXII": 4,
+    "XXIII": 5,
+    "XXIV": 6
+  },
+  "unique_cited_pages": 143,
+  "printed_pages_equal_one_based_pdf_pages": true,
+  "answer_words_including_citations": {
+    "min": 49,
+    "max": 64,
+    "mean": 57.19
+  },
+  "exact_duplicate_questions": 0,
+  "exact_duplicate_answers": 0,
+  "similarity_method": "Stopword-filtered TF-IDF unigram cosine plus normalized SequenceMatcher; qualitative intent review",
+  "similarity_thresholds": {
+    "question_cosine": 0.26,
+    "question_sequence": 0.66,
+    "answer_cosine": 0.55
+  },
+  "similarity_flags_for_manual_review": [
+    {
+      "ids": [
+        "RM091",
+        "RM099"
+      ],
+      "question_cosine": 0.2607,
+      "answer_cosine": 0.0401,
+      "question_sequence": 0.3122
+    }
+  ],
+  "most_similar_questions": [
+    {
+      "ids": [
+        "RM091",
+        "RM099"
+      ],
+      "question_cosine": 0.2607,
+      "answer_cosine": 0.0401,
+      "question_sequence": 0.3122
+    },
+    {
+      "ids": [
+        "RM023",
+        "RM046"
+      ],
+      "question_cosine": 0.2505,
+      "answer_cosine": 0.0757,
+      "question_sequence": 0.271
+    },
+    {
+      "ids": [
+        "RM014",
+        "RM034"
+      ],
+      "question_cosine": 0.2221,
+      "answer_cosine": 0.0355,
+      "question_sequence": 0.3704
+    },
+    {
+      "ids": [
+        "RM054",
+        "RM111"
+      ],
+      "question_cosine": 0.2179,
+      "answer_cosine": 0.0507,
+      "question_sequence": 0.433
+    },
+    {
+      "ids": [
+        "RM018",
+        "RM051"
+      ],
+      "question_cosine": 0.2097,
+      "answer_cosine": 0.118,
+      "question_sequence": 0.5465
+    },
+    {
+      "ids": [
+        "RM039",
+        "RM096"
+      ],
+      "question_cosine": 0.2077,
+      "answer_cosine": 0.0552,
+      "question_sequence": 0.4135
+    },
+    {
+      "ids": [
+        "RM020",
+        "RM089"
+      ],
+      "question_cosine": 0.1972,
+      "answer_cosine": 0.2512,
+      "question_sequence": 0.2976
+    },
+    {
+      "ids": [
+        "RM092",
+        "RM103"
+      ],
+      "question_cosine": 0.1938,
+      "answer_cosine": 0.0453,
+      "question_sequence": 0.3668
+    },
+    {
+      "ids": [
+        "RM017",
+        "RM044"
+      ],
+      "question_cosine": 0.1898,
+      "answer_cosine": 0.0391,
+      "question_sequence": 0.3495
+    },
+    {
+      "ids": [
+        "RM030",
+        "RM076"
+      ],
+      "question_cosine": 0.1881,
+      "answer_cosine": 0.0809,
+      "question_sequence": 0.2747
+    },
+    {
+      "ids": [
+        "RM007",
+        "RM022"
+      ],
+      "question_cosine": 0.1865,
+      "answer_cosine": 0.0256,
+      "question_sequence": 0.4595
+    },
+    {
+      "ids": [
+        "RM029",
+        "RM064"
+      ],
+      "question_cosine": 0.1865,
+      "answer_cosine": 0.0718,
+      "question_sequence": 0.4412
+    },
+    {
+      "ids": [
+        "RM050",
+        "RM105"
+      ],
+      "question_cosine": 0.1857,
+      "answer_cosine": 0.0457,
+      "question_sequence": 0.4333
+    },
+    {
+      "ids": [
+        "RM052",
+        "RM113"
+      ],
+      "question_cosine": 0.1829,
+      "answer_cosine": 0.0464,
+      "question_sequence": 0.3791
+    },
+    {
+      "ids": [
+        "RM015",
+        "RM084"
+      ],
+      "question_cosine": 0.1823,
+      "answer_cosine": 0.2377,
+      "question_sequence": 0.3064
+    }
+  ],
+  "automated_checks": "passed",
+  "question_metadata": [
+    {
+      "question_id": "RM001",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "I",
+      "pdf_pages": [
+        13
+      ]
+    },
+    {
+      "question_id": "RM002",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "X",
+      "pdf_pages": [
+        134
+      ]
+    },
+    {
+      "question_id": "RM003",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XV",
+      "pdf_pages": [
+        215
+      ]
+    },
+    {
+      "question_id": "RM004",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "X",
+      "pdf_pages": [
+        134
+      ]
+    },
+    {
+      "question_id": "RM005",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "XII",
+      "pdf_pages": [
+        172
+      ]
+    },
+    {
+      "question_id": "RM006",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "VII",
+      "pdf_pages": [
+        99,
+        100
+      ]
+    },
+    {
+      "question_id": "RM007",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "VII",
+      "pdf_pages": [
+        94
+      ]
+    },
+    {
+      "question_id": "RM008",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "II",
+      "pdf_pages": [
+        26
+      ]
+    },
+    {
+      "question_id": "RM009",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "VII",
+      "pdf_pages": [
+        99
+      ]
+    },
+    {
+      "question_id": "RM010",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "XV",
+      "pdf_pages": [
+        213
+      ]
+    },
+    {
+      "question_id": "RM011",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "III",
+      "pdf_pages": [
+        46
+      ]
+    },
+    {
+      "question_id": "RM012",
+      "question_type": "Conceptual",
+      "difficulty": "Advanced",
+      "chapter": "XV",
+      "pdf_pages": [
+        218
+      ]
+    },
+    {
+      "question_id": "RM013",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "VIII",
+      "pdf_pages": [
+        113
+      ]
+    },
+    {
+      "question_id": "RM014",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "V",
+      "pdf_pages": [
+        67
+      ]
+    },
+    {
+      "question_id": "RM015",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XIII",
+      "pdf_pages": [
+        186
+      ]
+    },
+    {
+      "question_id": "RM016",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        198,
+        199
+      ]
+    },
+    {
+      "question_id": "RM017",
+      "question_type": "Conceptual",
+      "difficulty": "Advanced",
+      "chapter": "VIII",
+      "pdf_pages": [
+        102
+      ]
+    },
+    {
+      "question_id": "RM018",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "II",
+      "pdf_pages": [
+        37
+      ]
+    },
+    {
+      "question_id": "RM019",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XXIII",
+      "pdf_pages": [
+        329,
+        330
+      ]
+    },
+    {
+      "question_id": "RM020",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        339
+      ]
+    },
+    {
+      "question_id": "RM021",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XV",
+      "pdf_pages": [
+        214
+      ]
+    },
+    {
+      "question_id": "RM022",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "XIV",
+      "pdf_pages": [
+        209,
+        210
+      ]
+    },
+    {
+      "question_id": "RM023",
+      "question_type": "Conceptual",
+      "difficulty": "Basic",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        341
+      ]
+    },
+    {
+      "question_id": "RM024",
+      "question_type": "Conceptual",
+      "difficulty": "Intermediate",
+      "chapter": "XVII",
+      "pdf_pages": [
+        245
+      ]
+    },
+    {
+      "question_id": "RM025",
+      "question_type": "Conceptual",
+      "difficulty": "Advanced",
+      "chapter": "XXI",
+      "pdf_pages": [
+        289,
+        290
+      ]
+    },
+    {
+      "question_id": "RM026",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "I",
+      "pdf_pages": [
+        16
+      ]
+    },
+    {
+      "question_id": "RM027",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "IX",
+      "pdf_pages": [
+        125,
+        126,
+        127
+      ]
+    },
+    {
+      "question_id": "RM028",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XII",
+      "pdf_pages": [
+        170,
+        171
+      ]
+    },
+    {
+      "question_id": "RM029",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XII",
+      "pdf_pages": [
+        172
+      ]
+    },
+    {
+      "question_id": "RM030",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XVIII",
+      "pdf_pages": [
+        258
+      ]
+    },
+    {
+      "question_id": "RM031",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        199,
+        200
+      ]
+    },
+    {
+      "question_id": "RM032",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "X",
+      "pdf_pages": [
+        141
+      ]
+    },
+    {
+      "question_id": "RM033",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "X",
+      "pdf_pages": [
+        140
+      ]
+    },
+    {
+      "question_id": "RM034",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "X",
+      "pdf_pages": [
+        143
+      ]
+    },
+    {
+      "question_id": "RM035",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "X",
+      "pdf_pages": [
+        144,
+        145
+      ]
+    },
+    {
+      "question_id": "RM036",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XII",
+      "pdf_pages": [
+        176
+      ]
+    },
+    {
+      "question_id": "RM037",
+      "question_type": "Explanatory",
+      "difficulty": "Basic",
+      "chapter": "XVII",
+      "pdf_pages": [
+        248,
+        249
+      ]
+    },
+    {
+      "question_id": "RM038",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "X",
+      "pdf_pages": [
+        138
+      ]
+    },
+    {
+      "question_id": "RM039",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        158
+      ]
+    },
+    {
+      "question_id": "RM040",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "VII",
+      "pdf_pages": [
+        99,
+        100
+      ]
+    },
+    {
+      "question_id": "RM041",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "VIII",
+      "pdf_pages": [
+        105,
+        106,
+        107
+      ]
+    },
+    {
+      "question_id": "RM042",
+      "question_type": "Explanatory",
+      "difficulty": "Basic",
+      "chapter": "II",
+      "pdf_pages": [
+        24
+      ]
+    },
+    {
+      "question_id": "RM043",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XIX",
+      "pdf_pages": [
+        267
+      ]
+    },
+    {
+      "question_id": "RM044",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XIX",
+      "pdf_pages": [
+        268
+      ]
+    },
+    {
+      "question_id": "RM045",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XVIII",
+      "pdf_pages": [
+        262,
+        263
+      ]
+    },
+    {
+      "question_id": "RM046",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XVII",
+      "pdf_pages": [
+        242,
+        243
+      ]
+    },
+    {
+      "question_id": "RM047",
+      "question_type": "Explanatory",
+      "difficulty": "Advanced",
+      "chapter": "XXI",
+      "pdf_pages": [
+        288,
+        289,
+        290
+      ]
+    },
+    {
+      "question_id": "RM048",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XXIII",
+      "pdf_pages": [
+        327,
+        328,
+        329
+      ]
+    },
+    {
+      "question_id": "RM049",
+      "question_type": "Explanatory",
+      "difficulty": "Intermediate",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        342
+      ]
+    },
+    {
+      "question_id": "RM050",
+      "question_type": "Explanatory",
+      "difficulty": "Basic",
+      "chapter": "XXI",
+      "pdf_pages": [
+        300
+      ]
+    },
+    {
+      "question_id": "RM051",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "I",
+      "pdf_pages": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "question_id": "RM052",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "III",
+      "pdf_pages": [
+        45,
+        46
+      ]
+    },
+    {
+      "question_id": "RM053",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "VI",
+      "pdf_pages": [
+        88,
+        89,
+        90
+      ]
+    },
+    {
+      "question_id": "RM054",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "VIII",
+      "pdf_pages": [
+        105,
+        106
+      ]
+    },
+    {
+      "question_id": "RM055",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "IX",
+      "pdf_pages": [
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "question_id": "RM056",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "IX",
+      "pdf_pages": [
+        130
+      ]
+    },
+    {
+      "question_id": "RM057",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        148,
+        149
+      ]
+    },
+    {
+      "question_id": "RM058",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "question_id": "RM059",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "XII",
+      "pdf_pages": [
+        170,
+        171,
+        172,
+        173
+      ]
+    },
+    {
+      "question_id": "RM060",
+      "question_type": "Historical case study",
+      "difficulty": "Basic",
+      "chapter": "XII",
+      "pdf_pages": [
+        174,
+        175,
+        176
+      ]
+    },
+    {
+      "question_id": "RM061",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XIII",
+      "pdf_pages": [
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "question_id": "RM062",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        198,
+        199,
+        200,
+        201
+      ]
+    },
+    {
+      "question_id": "RM063",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        201,
+        202
+      ]
+    },
+    {
+      "question_id": "RM064",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XIV",
+      "pdf_pages": [
+        207,
+        208
+      ]
+    },
+    {
+      "question_id": "RM065",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XV",
+      "pdf_pages": [
+        214,
+        215,
+        216,
+        217,
+        218
+      ]
+    },
+    {
+      "question_id": "RM066",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "XVI",
+      "pdf_pages": [
+        224,
+        225,
+        226,
+        227
+      ]
+    },
+    {
+      "question_id": "RM067",
+      "question_type": "Historical case study",
+      "difficulty": "Intermediate",
+      "chapter": "XVII",
+      "pdf_pages": [
+        248,
+        249
+      ]
+    },
+    {
+      "question_id": "RM068",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XVIII",
+      "pdf_pages": [
+        260,
+        261,
+        262
+      ]
+    },
+    {
+      "question_id": "RM069",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XXI",
+      "pdf_pages": [
+        296,
+        297,
+        298,
+        299
+      ]
+    },
+    {
+      "question_id": "RM070",
+      "question_type": "Historical case study",
+      "difficulty": "Advanced",
+      "chapter": "XXII",
+      "pdf_pages": [
+        322,
+        323,
+        324
+      ]
+    },
+    {
+      "question_id": "RM071",
+      "question_type": "Scenario-based",
+      "difficulty": "Basic",
+      "chapter": "I",
+      "pdf_pages": [
+        13
+      ]
+    },
+    {
+      "question_id": "RM072",
+      "question_type": "Scenario-based",
+      "difficulty": "Basic",
+      "chapter": "VII",
+      "pdf_pages": [
+        100
+      ]
+    },
+    {
+      "question_id": "RM073",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "VII",
+      "pdf_pages": [
+        94
+      ]
+    },
+    {
+      "question_id": "RM074",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "X",
+      "pdf_pages": [
+        140
+      ]
+    },
+    {
+      "question_id": "RM075",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "VIII",
+      "pdf_pages": [
+        105,
+        106,
+        107
+      ]
+    },
+    {
+      "question_id": "RM076",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "XXIII",
+      "pdf_pages": [
+        333,
+        334
+      ]
+    },
+    {
+      "question_id": "RM077",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XXI",
+      "pdf_pages": [
+        297
+      ]
+    },
+    {
+      "question_id": "RM078",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        199
+      ]
+    },
+    {
+      "question_id": "RM079",
+      "question_type": "Scenario-based",
+      "difficulty": "Basic",
+      "chapter": "XII",
+      "pdf_pages": [
+        176
+      ]
+    },
+    {
+      "question_id": "RM080",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "XII",
+      "pdf_pages": [
+        172
+      ]
+    },
+    {
+      "question_id": "RM081",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        148
+      ]
+    },
+    {
+      "question_id": "RM082",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "IX",
+      "pdf_pages": [
+        119
+      ]
+    },
+    {
+      "question_id": "RM083",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        157,
+        158
+      ]
+    },
+    {
+      "question_id": "RM084",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XIII",
+      "pdf_pages": [
+        185,
+        186
+      ]
+    },
+    {
+      "question_id": "RM085",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "III",
+      "pdf_pages": [
+        40
+      ]
+    },
+    {
+      "question_id": "RM086",
+      "question_type": "Scenario-based",
+      "difficulty": "Basic",
+      "chapter": "XIV",
+      "pdf_pages": [
+        209,
+        210
+      ]
+    },
+    {
+      "question_id": "RM087",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XXII",
+      "pdf_pages": [
+        314,
+        315
+      ]
+    },
+    {
+      "question_id": "RM088",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "III",
+      "pdf_pages": [
+        46
+      ]
+    },
+    {
+      "question_id": "RM089",
+      "question_type": "Scenario-based",
+      "difficulty": "Intermediate",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        339
+      ]
+    },
+    {
+      "question_id": "RM090",
+      "question_type": "Scenario-based",
+      "difficulty": "Advanced",
+      "chapter": "XVII",
+      "pdf_pages": [
+        252,
+        253,
+        254
+      ]
+    },
+    {
+      "question_id": "RM091",
+      "question_type": "Comparative",
+      "difficulty": "Intermediate",
+      "chapter": "III",
+      "pdf_pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "question_id": "RM092",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        340
+      ]
+    },
+    {
+      "question_id": "RM093",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XVIII",
+      "pdf_pages": [
+        259,
+        260,
+        261,
+        262,
+        263
+      ]
+    },
+    {
+      "question_id": "RM094",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "V",
+      "pdf_pages": [
+        71
+      ]
+    },
+    {
+      "question_id": "RM095",
+      "question_type": "Comparative",
+      "difficulty": "Intermediate",
+      "chapter": "XXIV",
+      "pdf_pages": [
+        339,
+        340
+      ]
+    },
+    {
+      "question_id": "RM096",
+      "question_type": "Comparative",
+      "difficulty": "Intermediate",
+      "chapter": "V",
+      "pdf_pages": [
+        77
+      ]
+    },
+    {
+      "question_id": "RM097",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XV",
+      "pdf_pages": [
+        211,
+        212
+      ]
+    },
+    {
+      "question_id": "RM098",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XX",
+      "pdf_pages": [
+        280
+      ]
+    },
+    {
+      "question_id": "RM099",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XIX",
+      "pdf_pages": [
+        274
+      ]
+    },
+    {
+      "question_id": "RM100",
+      "question_type": "Comparative",
+      "difficulty": "Intermediate",
+      "chapter": "IV",
+      "pdf_pages": [
+        54
+      ]
+    },
+    {
+      "question_id": "RM101",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XI",
+      "pdf_pages": [
+        156
+      ]
+    },
+    {
+      "question_id": "RM102",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XIV",
+      "pdf_pages": [
+        209
+      ]
+    },
+    {
+      "question_id": "RM103",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XXIII",
+      "pdf_pages": [
+        331,
+        332,
+        333,
+        334
+      ]
+    },
+    {
+      "question_id": "RM104",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XX",
+      "pdf_pages": [
+        284,
+        285
+      ]
+    },
+    {
+      "question_id": "RM105",
+      "question_type": "Comparative",
+      "difficulty": "Advanced",
+      "chapter": "XV",
+      "pdf_pages": [
+        218
+      ]
+    },
+    {
+      "question_id": "RM106",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Basic",
+      "chapter": "IV",
+      "pdf_pages": [
+        64,
+        65
+      ]
+    },
+    {
+      "question_id": "RM107",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "II",
+      "pdf_pages": [
+        26
+      ]
+    },
+    {
+      "question_id": "RM108",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "V",
+      "pdf_pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "question_id": "RM109",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XVII",
+      "pdf_pages": [
+        251,
+        252
+      ]
+    },
+    {
+      "question_id": "RM110",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Advanced",
+      "chapter": "XXI",
+      "pdf_pages": [
+        299
+      ]
+    },
+    {
+      "question_id": "RM111",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "X",
+      "pdf_pages": [
+        145
+      ]
+    },
+    {
+      "question_id": "RM112",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        194
+      ]
+    },
+    {
+      "question_id": "RM113",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XVI",
+      "pdf_pages": [
+        225,
+        226
+      ]
+    },
+    {
+      "question_id": "RM114",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XV",
+      "pdf_pages": [
+        219
+      ]
+    },
+    {
+      "question_id": "RM115",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Advanced",
+      "chapter": "XXII",
+      "pdf_pages": [
+        308,
+        309,
+        310
+      ]
+    },
+    {
+      "question_id": "RM116",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Basic",
+      "chapter": "XXI",
+      "pdf_pages": [
+        303
+      ]
+    },
+    {
+      "question_id": "RM117",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XXIII",
+      "pdf_pages": [
+        335,
+        336
+      ]
+    },
+    {
+      "question_id": "RM118",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XIV",
+      "pdf_pages": [
+        203,
+        204
+      ]
+    },
+    {
+      "question_id": "RM119",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Intermediate",
+      "chapter": "XVII",
+      "pdf_pages": [
+        250
+      ]
+    },
+    {
+      "question_id": "RM120",
+      "question_type": "Mistakes and lessons",
+      "difficulty": "Basic",
+      "chapter": "XXII",
+      "pdf_pages": [
+        325
+      ]
+    }
+  ],
+  "outputs": {
+    "Livermore_RiskManagement_QA.csv": {
+      "bytes": 62523,
+      "sha256": "7868e1412fd0e0c0828249af8f1f89c236dec943bffa173ce94a7867d38123cd"
+    },
+    "Livermore_RiskManagement_References.csv": {
+      "bytes": 32170,
+      "sha256": "574785f08cfc70987a19e6b29e691abc8d22d3c4d5ceecd440821f614a4b6b68"
+    }
+  },
+  "manual_similarity_review": {
+    "status": "completed; no unresolved near-duplicate questions identified",
+    "adjudications": [
+      {
+        "ids": [
+          "RM091",
+          "RM099"
+        ],
+        "decision": "Retain both: real versus imaginary financial pressure is distinct from wealth versus specialist liquidation expertise. The lexical flag does not indicate the same question."
+      }
+    ],
+    "revisions_before_final_generation": [
+      "Replaced a repeated exploratory-loss comparison with the broker/public asymmetry in the call-and-put arrangement.",
+      "Separated Borneo Tin’s concealed promotional purpose from implementation of a maximum-loss instruction.",
+      "Replaced a repeated New Haven question with the contrast between insider silence and publicity.",
+      "Diversified scenarios with transmission verification and dependence on an unavailable tip source.",
+      "Replaced repeated comparisons with broker incentives and the distinction between ordinary reactions and market reversals."
+    ],
+    "scope": "Authoring-assistant review of intent, question-answer fit, narrative accuracy, target-label relevance, and source support; not an independent empirical evaluation."
+  }
+}

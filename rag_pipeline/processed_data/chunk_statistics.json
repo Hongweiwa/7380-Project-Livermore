@@ -1,0 +1,48 @@
+{
+  "documents": 6,
+  "passages": 178,
+  "chunks": 178,
+  "chunks_per_category": {
+    "Personal Life": 26,
+    "Strategy Development": 29,
+    "Timing": 30,
+    "Risk Management": 31,
+    "Adaptability": 31,
+    "Psychology": 31
+  },
+  "split_passages": 0,
+  "chunks_with_overlap": 0,
+  "tokenizer": "cl100k_base",
+  "token_field": "text",
+  "target_tokens": [
+    300,
+    500
+  ],
+  "maximum_allowed": 800,
+  "split_overlap_tokens": [
+    50,
+    75
+  ],
+  "tokens": {
+    "total": 17655,
+    "minimum": 80,
+    "maximum": 138,
+    "mean": 99.19,
+    "median": 98.0,
+    "below_target": 178,
+    "within_target": 0,
+    "above_target": 0
+  },
+  "validation": {
+    "coverage": "passed",
+    "exact_text": "passed",
+    "metadata": "passed",
+    "document_hashes": "passed",
+    "token_limits": "passed",
+    "overlap": "passed",
+    "unique_chunk_ids": 178,
+    "duplicate_ids": 0,
+    "duplicate_normalized_texts": 0
+  },
+  "errors": []
+}

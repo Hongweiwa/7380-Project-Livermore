@@ -1,0 +1,39 @@
+RISK MANAGEMENT COVERAGE PLAN — prepared before Q&A generation
+Source: Edwin Lefèvre, Reminiscences of a Stock Operator, uploaded 2008 edition.
+The project uses Jesse Livermore throughout for the trader portrayed in Lefèvre’s fictionalized account. Citations support the narrative. Biographical details have not been independently verified.
+
+Question design: exactly 120 pairs, all labeled Risk Management.
+Conceptual 25; explanatory 25; historical case study 20; hypothetical scenario 20; comparative 15; mistakes and lessons 15.
+Include basic, intermediate, and advanced reasoning. Treat timing, psychology, and strategy only where they explain exposure, loss prevention, capital preservation, or liquidation. Historical manipulation is contextual evidence, not a recommended contemporary trading technique.
+
+Chapter-by-chapter source map (printed/PDF page ranges include blank end pages):
+I, 9–22: risk relative to resources; margin terms and costs; Sugar exit and bucket-shop conflict.
+II, 23–38: overtrading; actual execution and own-order impact; automatic margin liquidation versus exchange trading.
+III, 39–48: real versus imaginary risk; limiting losses; May 9 ticker lag and adverse fills.
+IV, 49–66: dishonest brokers and discretionary accounts; diagnosis of repeated capital losses.
+V, 67–80: uncertainty; rigid numerical systems; importance of preserving resources to test methods; excessive turnover.
+VI, 81–92: Union Pacific advice reverses Livermore's sound reading; covering an erroneous short.
+VII, 93–100: staged commitments, execution tests, adding only after favorable evidence, and warnings about persistent pyramiding.
+VIII, 101–114: concentrated short positions; premature bearish exposure; money conditions; protecting accumulated gains.
+IX, 115–132: Anaconda fails its expected behavior; funding crisis; paper profits versus realizable cash.
+X, 133–146: accepting losses; flexibility; premature cotton purchases; testing entries and avoiding averages down.
+XI, 147–160: corn corner and liquidation difficulty; July cotton sale into available demand.
+XII, 161–178: Percy Thomas; averaging a losing cotton trade; selling profitable wheat; forced trading for expenses.
+XIII, 179–192: dependence on a financing broker; obligations obstruct independent risk decisions.
+XIV, 193–210: debt and credit; limited rebuilding capital; Bethlehem; leadership deterioration; news shocks; permanent family reserves.
+XV, 211–220: normal hazards, external interference, coffee expiration and price restrictions; misleading raid explanations.
+XVI, 221–238: promotional assurances, loss limits, and the Borneo Tin account; scrutiny of information sources.
+XVII, 239–254: large-line liquidation; trial wheat sales; Chester/Guiana warnings; accepting a cotton loss and reassessing later.
+XVIII, 255–264: Tropical Trading; distinguishes tolerable rallies from a demonstrably failed short thesis; cash realization.
+XIX, 265–278: corners and marketability; operational failures in matched orders; limits to wealth and trading skill.
+XX, 279–286: distribution versus high quotations; contingent buying power; abandoning unsuccessful manipulation.
+XXI, 287–304: Imperial Steel due diligence and escrow; Petroleum Products against general conditions; paper gains in booms.
+XXII, 305–326: Consolidated Stove; collateral, financing, tied-up holdings, adverse incentives, and avoiding unwanted inventory.
+XXIII, 327–338: residual risk despite regulation; misinformation; New Haven and Intervale Oil explanations that obstruct exits.
+XXIV, 339–348 (narrative ends 344): forward earnings risk; broker incentives; nominal price changes; responsibility for independent exits.
+
+Evidence procedure:
+Extract the full PDF into page-indexed text; screen every chapter/page for risk-relevant passages; close-read complete cited pages. Verify chapter boundaries from printed Roman headings and contents. Verify every cited printed footer. In answer citations use Roman chapters and printed pages. In the reference CSV, pdf_page means the one-based physical PDF page, never the zero-based index. Use the project filename Livermore_RiskManagement_References.csv.
+
+Quality controls planned:
+Python CSV generation and read-back; exact headers/row counts/label; all answers 30–80 words including citations; citations on every answer; reference alignment; source-page/chapter validation; duplicate normalization and near-duplicate similarity review; manual factual, relevance, question-answer, and source-support audit. Similarity scores are screening aids, not proof of semantic uniqueness.

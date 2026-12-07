@@ -1,0 +1,379 @@
+{
+  "total_question_answer_pairs": 120,
+  "columns": [
+    "questions",
+    "answers",
+    "labels"
+  ],
+  "average_question_length_words": 16.59,
+  "average_answer_length_words": 53.86,
+  "minimum_answer_length_words": 45,
+  "maximum_answer_length_words": 69,
+  "total_unique_vocabulary_size": 1886,
+  "duplicate_questions": 0,
+  "word_length_definition": "Whitespace-delimited words; answer citations excluded.",
+  "vocabulary_definition": "Unique lowercase tokens from questions and answers only; apostrophes normalized, alphabetic words and numbers retained, hyphens and other punctuation separated; labels excluded.",
+  "source_citations_removed": 120,
+  "source_citations_remaining": 0,
+  "missing_values": 0,
+  "answers_with_subject_or_context_clarifications": 38,
+  "answers_unchanged_except_citation_removal": 82,
+  "question_text_and_order_preserved": true,
+  "all_labels_correct": true,
+  "meaning_preservation": "Manual review of source and revised answers; Python verifies each output equals citation removal plus only the listed subject/context expansions. This structural test is not an independent semantic evaluation.",
+  "original_files_unchanged": true,
+  "original_file_hashes": {
+    "Livermore_RiskManagement_QA.csv": "7868e1412fd0e0c0828249af8f1f89c236dec943bffa173ce94a7867d38123cd",
+    "Livermore_RiskManagement_References.csv": "574785f08cfc70987a19e6b29e691abc8d22d3c4d5ceecd440821f614a4b6b68"
+  },
+  "training_file_sha256": "51da181363791d119b8a643ac87f33767f89c1de8812068d3a563cda1161cf94",
+  "validation": "passed",
+  "clarifications": [
+    {
+      "question_id": "RM023",
+      "edits": [
+        {
+          "original": "Livermore likens the exchange",
+          "replacement": "Livermore likens exchanging one old share for multiple new shares"
+        }
+      ]
+    },
+    {
+      "question_id": "RM026",
+      "edits": [
+        {
+          "original": "The premium raised",
+          "replacement": "The Cosmopolitan’s premium raised"
+        }
+      ]
+    },
+    {
+      "question_id": "RM027",
+      "edits": [
+        {
+          "original": "Brokers needed fresh money",
+          "replacement": "During the 1907 money shortage, brokers needed fresh money"
+        }
+      ]
+    },
+    {
+      "question_id": "RM035",
+      "edits": [
+        {
+          "original": "Hearne added",
+          "replacement": "Pat Hearne added"
+        }
+      ]
+    },
+    {
+      "question_id": "RM043",
+      "edits": [
+        {
+          "original": "The chapter recounts",
+          "replacement": "Livermore recounts"
+        }
+      ]
+    },
+    {
+      "question_id": "RM045",
+      "edits": [
+        {
+          "original": "his short position in that stock",
+          "replacement": "his short position in Tropical Trading"
+        }
+      ]
+    },
+    {
+      "question_id": "RM046",
+      "edits": [
+        {
+          "original": "The two stocks offered",
+          "replacement": "Steel and Utah Copper offered"
+        }
+      ]
+    },
+    {
+      "question_id": "RM047",
+      "edits": [
+        {
+          "original": "the company’s industrial, commercial, and financial condition",
+          "replacement": "Imperial Steel’s industrial, commercial, and financial condition"
+        }
+      ]
+    },
+    {
+      "question_id": "RM052",
+      "edits": [
+        {
+          "original": "Livermore anticipated a sharp decline",
+          "replacement": "During the May 9, 1901 panic, Livermore anticipated a sharp decline"
+        }
+      ]
+    },
+    {
+      "question_id": "RM054",
+      "edits": [
+        {
+          "original": "Livermore correctly expected a bear market",
+          "replacement": "In 1906, Livermore correctly expected a bear market"
+        }
+      ]
+    },
+    {
+      "question_id": "RM056",
+      "edits": [
+        {
+          "original": "Livermore believed additional selling",
+          "replacement": "During the October 1907 panic, Livermore believed additional selling"
+        }
+      ]
+    },
+    {
+      "question_id": "RM057",
+      "edits": [
+        {
+          "original": "repurchase a large quantity in a market",
+          "replacement": "repurchase a large quantity of corn in a market"
+        }
+      ]
+    },
+    {
+      "question_id": "RM058",
+      "edits": [
+        {
+          "original": "a large cotton position",
+          "replacement": "a large July cotton position"
+        }
+      ]
+    },
+    {
+      "question_id": "RM059",
+      "edits": [
+        {
+          "original": "Thomas’s bullish reasoning",
+          "replacement": "Percy Thomas’s bullish reasoning"
+        }
+      ]
+    },
+    {
+      "question_id": "RM060",
+      "edits": [
+        {
+          "original": "an expensive coat",
+          "replacement": "an expensive sable coat"
+        }
+      ]
+    },
+    {
+      "question_id": "RM063",
+      "edits": [
+        {
+          "original": "much of the year’s market",
+          "replacement": "much of the 1915 market"
+        }
+      ]
+    },
+    {
+      "question_id": "RM064",
+      "edits": [
+        {
+          "original": "The shock provided",
+          "replacement": "The Unrestricted Warfare note provided"
+        },
+        {
+          "original": "while his new cotton purchase",
+          "replacement": "while Livermore’s new cotton purchase"
+        }
+      ]
+    },
+    {
+      "question_id": "RM065",
+      "edits": [
+        {
+          "original": "His first coffee commitment",
+          "replacement": "Livermore’s first coffee commitment"
+        }
+      ]
+    },
+    {
+      "question_id": "RM066",
+      "edits": [
+        {
+          "original": "Livermore interprets the tip",
+          "replacement": "Livermore interprets Wisenstein’s Borneo Tin tip"
+        }
+      ]
+    },
+    {
+      "question_id": "RM067",
+      "edits": [
+        {
+          "original": "Chester declined",
+          "replacement": "Chester Motors declined"
+        }
+      ]
+    },
+    {
+      "question_id": "RM068",
+      "edits": [
+        {
+          "original": "his existing short position",
+          "replacement": "his existing Tropical Trading short position"
+        }
+      ]
+    },
+    {
+      "question_id": "RM069",
+      "edits": [
+        {
+          "original": "insufficient public demand and expected",
+          "replacement": "insufficient public demand for Petroleum Products and expected"
+        }
+      ]
+    },
+    {
+      "question_id": "RM070",
+      "edits": [
+        {
+          "original": "holders had bought extra shares",
+          "replacement": "Consolidated Stove holders had bought extra shares"
+        }
+      ]
+    },
+    {
+      "question_id": "RM076",
+      "edits": [
+        {
+          "original": "the reassurance may obstruct an exit",
+          "replacement": "an unnamed insider’s reassurance may obstruct an exit"
+        }
+      ]
+    },
+    {
+      "question_id": "RM079",
+      "edits": [
+        {
+          "original": "this hypothetical commitment",
+          "replacement": "a hypothetical trade intended to pay an immediate expense"
+        }
+      ]
+    },
+    {
+      "question_id": "RM082",
+      "edits": [
+        {
+          "original": "Black explains",
+          "replacement": "Oliver Black explains"
+        }
+      ]
+    },
+    {
+      "question_id": "RM086",
+      "edits": [
+        {
+          "original": "the reserved money",
+          "replacement": "the family’s reserved money"
+        }
+      ]
+    },
+    {
+      "question_id": "RM087",
+      "edits": [
+        {
+          "original": "this hypothetical campaign",
+          "replacement": "this hypothetical distribution campaign"
+        }
+      ]
+    },
+    {
+      "question_id": "RM090",
+      "edits": [
+        {
+          "original": "Yes, if this hypothetical new decision rests",
+          "replacement": "In this hypothetical situation, a new cotton short can fit Livermore’s risk discipline if it rests"
+        }
+      ]
+    },
+    {
+      "question_id": "RM105",
+      "edits": [
+        {
+          "original": "Livermore’s distinction concerns the limits of what experience has prepared a trader to anticipate.",
+          "replacement": "Livermore’s distinction between ordinary surprises and previously unimagined hazards concerns the limits of what experience has prepared a trader to anticipate."
+        }
+      ]
+    },
+    {
+      "question_id": "RM107",
+      "edits": [
+        {
+          "original": "He assumed",
+          "replacement": "Livermore assumed"
+        }
+      ]
+    },
+    {
+      "question_id": "RM108",
+      "edits": [
+        {
+          "original": "He does not deny",
+          "replacement": "Livermore does not deny"
+        }
+      ]
+    },
+    {
+      "question_id": "RM111",
+      "edits": [
+        {
+          "original": "In the old trader’s story",
+          "replacement": "In the story Livermore recounts"
+        }
+      ]
+    },
+    {
+      "question_id": "RM113",
+      "edits": [
+        {
+          "original": "Mrs. Livermore stated a maximum loss",
+          "replacement": "Mrs. Livermore stated a maximum loss for her Borneo Tin account"
+        }
+      ]
+    },
+    {
+      "question_id": "RM114",
+      "edits": [
+        {
+          "original": "Livermore calls this an explanation that can discourage",
+          "replacement": "Livermore warns that a bear-raid explanation can discourage"
+        }
+      ]
+    },
+    {
+      "question_id": "RM115",
+      "edits": [
+        {
+          "original": "The promoters assumed",
+          "replacement": "The Consolidated Stove promoters assumed"
+        }
+      ]
+    },
+    {
+      "question_id": "RM118",
+      "edits": [
+        {
+          "original": "Livermore treats the leaders’ failure",
+          "replacement": "Livermore treats former bull-market leaders’ failure"
+        }
+      ]
+    },
+    {
+      "question_id": "RM119",
+      "edits": [
+        {
+          "original": "Buyers treated the lower price",
+          "replacement": "Guiana Gold buyers treated the lower price"
+        }
+      ]
+    }
+  ]
+}
