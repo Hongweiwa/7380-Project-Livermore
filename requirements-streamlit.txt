@@ -1,0 +1,10 @@
+-r rag_pipeline/requirements.txt
+-r experiments/requirements.txt
+streamlit==1.60.0
+# Shared by TensorFlow 2.16, Streamlit and the Qdrant client.
+protobuf>=4.25.3,<5
+plotly>=6,<7
+# The tested TensorFlow stack uses NumPy 1.26. PyArrow 26 requires NumPy 2.
+pyarrow>=14,<26
+# Streamlit 1.60 depends on the earlier gzip response ordering for static assets.
+starlette==1.4.1

@@ -1,0 +1,345 @@
+Subject: [PATCH] add Web UI
+---
+Index: backtest_dashboard.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/backtest_dashboard.py b/backtest_dashboard.py
+new file mode 100644
+--- /dev/null	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
++++ b/backtest_dashboard.py	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
+@@ -0,0 +1,216 @@
++"""Interactive dashboard for the archived Livermore backtest panel."""
++
++import json
++from pathlib import Path
++
++import pandas as pd
++import plotly.graph_objects as go
++import streamlit as st
++
++
++RESULTS = Path(__file__).resolve().parent / "experiments" / "results"
++STRATEGIES = {
++    "S01": "Buy and hold",
++    "S02": "Livermore breakout",
++    "S03": "RNN filter",
++    "S04": "LSTM filter",
++    "S05": "RNN and LSTM filters",
++    "S06": "Weighted forecast filter",
++    "S07": "Forecast-based sizing",
++    "S08": "Weighted filter and risk controls",
++}
++BENCHMARK = "S01"
++TEAL = "#008C82"
++SLATE = "#6C8297"
++RED = "#D1495B"
++
++
++def strategy_label(strategy):
++    return f"{strategy} · {STRATEGIES.get(strategy, strategy)}"
++
++
++@st.cache_data(show_spinner=False)
++def load_summary():
++    with (RESULTS / "summary" / "dashboard.json").open(encoding="utf-8") as source:
++        return pd.DataFrame(json.load(source)["strategies"])
++
++
++@st.cache_data(show_spinner=False)
++def load_symbol(symbol):
++    folder = RESULTS / "panel" / symbol
++    ledger = pd.read_csv(folder / "ledger.csv", parse_dates=["date"])
++    market = pd.read_csv(folder / "market.csv", usecols=["date", "Close"], parse_dates=["date"])
++    return ledger.sort_values("date"), market.sort_values("date")
++
++
++def show_chart(figure, *, key, axis_format, height=340):
++    figure.update_layout(
++        height=height,
++        margin=dict(l=8, r=12, t=20, b=8),
++        hovermode="x unified",
++        legend=dict(orientation="h", y=1.02, yanchor="bottom"),
++    )
++    figure.update_xaxes(title=None, hoverformat="%b %d, %Y")
++    figure.update_yaxes(tickformat=axis_format, fixedrange=True)
++    st.plotly_chart(figure, key=key, config={"displaylogo": False})
++
++
++def portfolio_charts(ledger, selected, strategy):
++    equity = go.Figure()
++    if strategy != BENCHMARK:
++        benchmark = ledger.loc[ledger["strategy"].eq(BENCHMARK)]
++        equity.add_scatter(
++            x=benchmark["date"], y=benchmark["equity"], name="Buy and hold",
++            line=dict(color=SLATE, dash="dot"), hovertemplate="$%{y:,.2f}",
++        )
++    equity.add_scatter(
++        x=selected["date"], y=selected["equity"], name=STRATEGIES.get(strategy, strategy),
++        line=dict(color=TEAL, width=2.5), hovertemplate="$%{y:,.2f}",
++    )
++
++    drawdown = go.Figure(go.Scatter(
++        x=selected["date"], y=selected["drawdown"], name="Drawdown",
++        line=dict(color=RED), fill="tozeroy", fillcolor="rgba(209, 73, 91, 0.15)",
++        hovertemplate="%{y:.2%}",
++    ))
++    equity_col, drawdown_col = st.columns([3, 2])
++    with equity_col:
++        st.subheader("Portfolio value", divider="gray")
++        show_chart(equity, key="equity_chart", axis_format="$,.0f")
++    with drawdown_col:
++        st.subheader("Drawdown", divider="gray", help="Decline from the running portfolio peak across the full backtest.")
++        show_chart(drawdown, key="drawdown_chart", axis_format=".0%")
++
++
++def trade_activity(market, selected, symbol):
++    st.subheader(f"{symbol} price and trade fills")
++    price = go.Figure(go.Scatter(
++        x=market["date"], y=market["Close"], name="Adjusted close",
++        line=dict(color=SLATE, width=1.5), hovertemplate="$%{y:,.2f}",
++    ))
++    for flag, field, name, marker, color in (
++        ("entered", "entry_price", "Buy", "triangle-up", TEAL),
++        ("exited", "exit_price", "Sell", "triangle-down", RED),
++    ):
++        fills = selected.loc[selected[flag]]
++        if not fills.empty:
++            price.add_scatter(
++                x=fills["date"], y=fills[field], name=name, mode="markers",
++                marker=dict(symbol=marker, color=color, size=10), hovertemplate="$%{y:,.2f}",
++            )
++    show_chart(price, key="price_chart", axis_format="$,.0f")
++
++    st.subheader("Trade ledger")
++    fills = selected.loc[selected["entered"] | selected["exited"]].sort_values("date", ascending=False)
++    if fills.empty:
++        st.info("No trade fills in the selected date range.")
++        return
++
++    st.dataframe(
++        fills[["date", "entered", "exited", "entry_price", "exit_price", "exit_reason", "fees", "slippage", "trade_pnl"]],
++        hide_index=True,
++        column_config={
++            "date": st.column_config.DateColumn("Session", format="YYYY-MM-DD"),
++            "entered": st.column_config.CheckboxColumn("Buy"),
++            "exited": st.column_config.CheckboxColumn("Sell"),
++            "entry_price": st.column_config.NumberColumn("Entry price", format="$%.2f"),
++            "exit_price": st.column_config.NumberColumn("Exit price", format="$%.2f"),
++            "exit_reason": "Exit reason",
++            "fees": st.column_config.NumberColumn("Commission", format="$%.2f"),
++            "slippage": st.column_config.NumberColumn("Slippage", format="$%.2f"),
++            "trade_pnl": st.column_config.NumberColumn("Trade P&L", format="$%.2f"),
++        },
++    )
++
++
++def strategy_comparison(summary):
++    st.subheader("Strategy comparison")
++    st.caption("Full backtest period for the selected ticker.")
++    comparison = summary[["strategy", "total_return", "maximum_drawdown", "sharpe", "completed_trades"]].copy()
++    comparison["strategy"] = comparison["strategy"].map(strategy_label)
++    st.dataframe(
++        comparison.sort_values("total_return", ascending=False),
++        hide_index=True,
++        column_config={
++            "strategy": "Strategy",
++            "total_return": st.column_config.NumberColumn("Net return", format="percent"),
++            "maximum_drawdown": st.column_config.NumberColumn("Maximum drawdown", format="percent"),
++            "sharpe": st.column_config.NumberColumn("Sharpe ratio", format="%.2f"),
++            "completed_trades": "Closed trades",
++        },
++    )
++
++
++def main():
++    st.html("""
++        <style>
++        .stMainBlockContainer {
++            padding-top: 4.25rem;
++        }
++        .st-key-backtest-selectors {
++            max-width: 32rem;
++        }
++        .st-key-backtest-date {
++            max-width: 20rem;
++        }
++        </style>
++    """)
++    st.title("Backtest Dashboard")
++
++    try:
++        summary = load_summary()
++        with st.container(key="backtest-selectors"):
++            ticker_col, strategy_col = st.columns([1, 2])
++        with ticker_col:
++            symbol = st.selectbox("Ticker", sorted(summary["symbol"].unique()))
++        ticker_summary = summary.loc[summary["symbol"].eq(symbol)].set_index("strategy", drop=False)
++        strategies = sorted(ticker_summary.index)
++        with strategy_col:
++            strategy = st.selectbox("Strategy", strategies, index=strategies.index("S02"), format_func=strategy_label)
++        ledger, market = load_symbol(symbol)
++    except (OSError, ValueError, KeyError) as exc:
++        st.error(f"Could not read the archived backtest results ({type(exc).__name__}). Check experiments/results.")
++        return
++
++    first, last = ledger["date"].min().date(), ledger["date"].max().date()
++    st.subheader("Full backtest performance")
++    st.caption(f"{first:%b %d, %Y} to {last:%b %d, %Y}")
++    stats = ticker_summary.loc[strategy]
++    value, returns, drawdown, sharpe = st.columns([3, 2, 2, 2])
++    value.metric("Final portfolio value", f"${stats['final_value']:,.2f}", border=True)
++    returns.metric("Net return", f"{stats['total_return']:.2%}", border=True)
++    drawdown.metric("Max drawdown", f"{stats['maximum_drawdown']:.2%}", border=True)
++    sharpe.metric("Sharpe ratio", f"{stats['sharpe']:.2f}" if pd.notna(stats["sharpe"]) else "—", border=True)
++
++    with st.container(key="backtest-date"):
++        dates = st.date_input(
++            "Chart and trade date range",
++            (first, last),
++            min_value=first,
++            max_value=last,
++            key=f"dates_{symbol}",
++        )
++
++    portfolio, trades, comparison = st.tabs(["Portfolio", "Trade activity", "Compare strategies"])
++    with comparison:
++        strategy_comparison(ticker_summary)
++
++    if not dates or len(dates) != 2:
++        st.info("Select both a start date and an end date to view charts and trades.")
++        return
++
++    start, end = map(pd.Timestamp, dates)
++    sessions = ledger.loc[ledger["date"].between(start, end)]
++    selected = sessions.loc[sessions["strategy"].eq(strategy)]
++    if selected.empty:
++        st.info("No trading sessions in the selected date range.")
++        return
++
++    with portfolio:
++        portfolio_charts(sessions, selected, strategy)
++    with trades:
++        trade_activity(market.loc[market["date"].between(start, end)], selected, symbol)
++
++
++if __name__ == "__main__":
++    main()
+Index: requirements-streamlit.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/requirements-streamlit.txt b/requirements-streamlit.txt
+new file mode 100644
+--- /dev/null	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
++++ b/requirements-streamlit.txt	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
+@@ -0,0 +1,7 @@
++-r rag_pipeline/requirements.txt
++streamlit>=1.45,<2
++numpy==1.26.4
++pandas>=2.2.2,<4
++plotly>=6,<7
++# PyArrow 26 requires NumPy 2 at runtime.
++pyarrow<26
+Index: streamlit_app.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/streamlit_app.py b/streamlit_app.py
+new file mode 100644
+--- /dev/null	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
++++ b/streamlit_app.py	(revision 14ff1479edc8b0634dfc22983d951eb5c7068db2)
+@@ -0,0 +1,90 @@
++"""Streamlit entry point for the Livermore project."""
++
++import os
++import re
++
++import streamlit as st
++
++EXAMPLE_QUESTIONS = (
++    "What did Livermore mean by a pivotal point?",
++    "How did Livermore manage risk when a trade moved against him?",
++    "What did Livermore learn from working in a brokerage office?",
++)
++
++
++def render_message(message):
++    with st.chat_message(message["role"]):
++        if message.get("error"):
++            st.error(message["text"])
++            return
++
++        if message["role"] == "user":
++            st.text(message["text"])
++            return
++
++        text = message["text"]
++        body, separator, references = text.rpartition("\n\n")
++        lines = references.splitlines()
++        if separator and lines and all(re.match(r"^\[\d+\] ", line) for line in lines):
++            st.markdown(body)
++            with st.expander(f"Sources ({len(lines)})"):
++                for line in lines:
++                    st.markdown(line)
++        else:
++            st.markdown(text)
++
++
++def chat_page():
++    from rag_pipeline.chatbot.rag_chatbot import CATEGORIES, ChatError, answer
++
++    st.title("Livermore Chat")
++
++    messages = st.session_state.setdefault("messages", [])
++    configured = bool(os.getenv("OPENAI_API_KEY", "").strip())
++
++    with st.sidebar:
++        st.header("Chat settings")
++        category = st.selectbox("Topic", ("Automatic", *CATEGORIES))
++        clear = st.button("Clear chat", disabled=not messages)
++        st.divider()
++        st.subheader("Example questions")
++        example = None
++        for question in EXAMPLE_QUESTIONS:
++            if st.button(question, disabled=not configured):
++                example = question
++
++    if clear:
++        messages.clear()
++        st.rerun()
++
++    if not configured:
++        st.warning("Set OPENAI_API_KEY in rag_pipeline/.env, then restart Streamlit.")
++
++    for message in messages:
++        render_message(message)
++
++    submitted = st.chat_input("Ask a question about Livermore", disabled=not configured)
++    question = (submitted or example or "").strip()
++    if not question:
++        return
++
++    user_message = {"role": "user", "text": question}
++    messages.append(user_message)
++    render_message(user_message)
++
++    with st.spinner("Searching the knowledge base…"):
++        try:
++            text = answer(question, None if category == "Automatic" else category)
++            messages.append({"role": "assistant", "text": text})
++        except ChatError as exc:
++            messages.append({"role": "assistant", "text": str(exc), "error": True})
++
++    st.rerun()
++
++
++if __name__ == "__main__":
++    st.set_page_config(page_title="Livermore Project", layout="wide")
++    st.navigation([
++        st.Page(chat_page, title="Chat", default=True),
++        st.Page("backtest_dashboard.py", title="Backtest", url_path="backtest"),
++    ]).run()

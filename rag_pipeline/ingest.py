@@ -26,6 +26,7 @@ from qdrant_client import models
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from rag_pipeline.embeddings.generate_embeddings import BATCH, ROOT, embed
+from rag_pipeline.passage_categories import CATEGORIES, annotate
 from rag_pipeline.preprocessing.chunk_documents import LIMIT, count, ranges
 from rag_pipeline.vector_store.ingest_qdrant import (
     COLLECTION, check_collection, connect, point_id, verify_batch,
@@ -83,10 +84,6 @@ def csv_units(path, category, stats):
                 "question_id", "citation", "reference", "source", "source_file", "book",
                 "author", "edition", "chapter", "page", "pages", "pdf_page"}}
             yield answer, label, dict(locator=f"CSV record {number}", question=question, fields=fields)
-
-
-CATEGORIES = ("Personal Life", "Strategy Development", "Timing", "Risk Management",
-              "Adaptability", "Psychology")
 
 
 def category_words(value):
@@ -190,7 +187,7 @@ def inventory(client):
     while True:
         records, offset = client.scroll(
             COLLECTION, limit=128, offset=offset, with_vectors=False,
-            with_payload=["chunk_id", "category", "text", "managed_by", "sources"],
+            with_payload=True,
         )
         yield from records
         if offset is None:
@@ -212,6 +209,7 @@ def payload_for(category, text, sources):
                    citation_line=" | ".join(s["citation"] for s in sources))
     if first.get("question"):
         payload["answer_text"] = text[len("Question: " + first["question"] + "\nAnswer: "):]
+    annotate(payload)
     return payload
 
 
@@ -220,14 +218,14 @@ def batches(items):
         yield items[start:start + BATCH]
 
 
-def sync(client, paths, incoming, stats):
+def sync(client, paths, incoming, stats, *, preserve_existing=False):
     replacing = {source_key(path) for path in paths}
     existing, protected, vector_ids = {}, set(), {}
     for record in inventory(client):
         p = record.payload
         if not p.get("text"):
             continue
-        key = (p.get("category"), p["text"])
+        key = (p.get("document_category", p.get("category")), p["text"])
         vector_ids[p["text"]] = record.id
         if p.get("managed_by") != OWNER:
             protected.add(key)
@@ -239,7 +237,7 @@ def sync(client, paths, incoming, stats):
         if len(retained) != len(p["sources"]) or key in incoming:
             incoming[key].extend(retained)
 
-    additions_by_id, updates, stale = {}, {}, []
+    additions_by_id, updates, patches, stale = {}, {}, {}, []
     for key, sources in incoming.items():
         old = existing.get(key)
         if key in protected:
@@ -259,14 +257,20 @@ def sync(client, paths, incoming, stats):
                     raise ValueError("Managed content hash mismatch")
                 payload["chunk_id"] = old.payload["chunk_id"]
                 pid = old.id
-            if old.payload["sources"] == payload["sources"]:
+            # Keep custom fields and all legacy IDs across passage-level relabeling.
+            payload = {**old.payload, **payload}
+            if old.payload == payload:
                 stats["unchanged"] += 1
             else:
                 updates[pid] = payload
+                patches[pid] = {k: v for k, v in payload.items()
+                                if k not in old.payload or old.payload[k] != v}
         else:
             additions_by_id[pid] = payload
         stats["shared_references"] += len(sources) - 1
 
+    if preserve_existing and stale:
+        raise ValueError("Import would retire existing points. No changes were written.")
     # Verify new points before retiring old ones. A retry reconciles partial writes.
     for ids in batches(list(additions_by_id)):
         if client.retrieve(COLLECTION, ids=ids, with_payload=False, with_vectors=False):
@@ -284,8 +288,8 @@ def sync(client, paths, incoming, stats):
                                      vector=vectors[additions_by_id[i]["text"]]) for i in ids]
         client.upsert(COLLECTION, points=points, wait=True)
         verify_batch(client, points)
-    for pid, payload in updates.items():
-        client.overwrite_payload(COLLECTION, payload=payload, points=[pid], wait=True)
+    for pid, changes in patches.items():
+        client.set_payload(COLLECTION, payload=changes, points=[pid], wait=True)
     for ids in batches(list(updates)):
         stored = client.retrieve(COLLECTION, ids=ids, with_payload=True)
         if {r.id: r.payload for r in stored} != {i: updates[i] for i in ids}:
@@ -304,6 +308,8 @@ def main():
     add = commands.add_parser("upsert", aliases=["add", "update"])
     add.add_argument("files", type=Path, nargs="+")
     add.add_argument("--category", default="Uncategorized", help="Override Markdown category detection, label PDF/TXT, or fill missing CSV categories")
+    add.add_argument("--preserve-existing", action="store_true",
+                     help="Abort before writing if any existing point would be retired")
     add.add_argument("--exclude", type=Path, action="append", default=[], help="Skip a file or directory")
     commands.add_parser("remove").add_argument("files", type=Path, nargs="+")
     commands.add_parser("list")
@@ -327,7 +333,7 @@ def main():
             stats["excluded_files"] = len(paths) - len(allowed)
             paths = list(dict.fromkeys(p.resolve() for p in allowed))
             incoming = additions(paths, args.category.strip() or "Uncategorized", stats)
-        sync(client, paths, incoming, stats)
+        sync(client, paths, incoming, stats, preserve_existing=getattr(args, "preserve_existing", False))
     print(json.dumps(stats, sort_keys=True))
 
 

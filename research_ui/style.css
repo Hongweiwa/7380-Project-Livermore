@@ -1,0 +1,24 @@
+.stMainBlockContainer {max-width: 1440px; padding-top: 2.5rem; padding-bottom: 4rem;}
+[data-testid="stSidebar"] {min-width: 288px;}
+[data-testid="stSidebarNav"] a {min-height: 2.8rem; padding: .65rem .8rem; margin: .15rem 0;}
+[data-testid="stSidebarNav"] a span {white-space: normal; line-height: 1.35;}
+[data-testid="stSidebarNav"] a[aria-current="page"] {background:#19455a;box-shadow:inset 3px 0 #64deca;}
+[data-testid="stSidebarNav"] a[aria-current="page"] span {color:#eafffa;}
+[data-testid="stSidebar"] hr {border-color:#365266;}
+[data-testid="stMain"] h1 {font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;padding:.1rem 0 .2rem;}
+[data-testid="stMain"] h2 {font-size:1.4rem;letter-spacing:-.02em;}
+[data-testid="stMain"] h3 {font-size:1.13rem;letter-spacing:-.012em;}
+[data-testid="stMetric"],[data-testid="stVerticalBlockBorderWrapper"]:has(>div>div>div>div[data-testid="stMetric"]) {background:#fff;}
+[data-testid="stMetricValue"] {font-variant-numeric:tabular-nums;font-size:clamp(1.18rem,2vw,1.75rem);font-weight:650;letter-spacing:-.03em;}
+[data-testid="stMetricLabel"] p {color:#46617a;font-size:.84rem;}
+[data-testid="stForm"],[data-testid="stChatMessage"],[data-testid="stExpander"] {background:#fff;border-radius:12px;}
+[data-testid="stChatMessage"] {border:1px solid #dce6ed;padding:1rem;}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {color:#50687d;}
+.eyebrow,.hero small {color:#00756a;letter-spacing:.14em;font-size:.72rem;font-weight:750;text-transform:uppercase;}
+.source {color:#476076;font-size:.91rem;line-height:1.9;}
+.source span {display:inline-block;background:#daf2ed;color:#075e55;border-radius:5px;padding:.1rem .55rem;margin-right:.5rem;font-size:.73rem;letter-spacing:.065em;font-weight:700;text-transform:uppercase;}
+.hero {background:linear-gradient(112deg,#102a45,#114455);border-radius:15px;padding:clamp(1.4rem,3vw,2.6rem);color:white;}
+.hero small {color:#88e1cd;}
+.hero .headline {font-family:Georgia,serif;font-size:clamp(2rem,4.5vw,3.6rem);letter-spacing:-.04em;line-height:1.12;margin:.75rem 0;}
+.hero p {color:#d7e7ef;max-width:710px;margin:0;line-height:1.6;}
+@media(max-width:760px){.stMainBlockContainer{padding-top:3.4rem;}[data-testid="stSidebar"]{min-width:0;}}

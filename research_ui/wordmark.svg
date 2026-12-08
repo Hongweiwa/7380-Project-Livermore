@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="44" viewBox="0 0 230 44">
+ <rect width="175" height="44" rx="9" fill="#10283f"/>
+ <rect x="1" y="2" width="40" height="40" rx="9" fill="#66dfc8"/>
+ <path d="M12 12v20h19" fill="none" stroke="#10283f" stroke-width="3.3"/>
+ <path d="M17 25l5-7 4 3 6-10" stroke="#10283f" stroke-width="2.7" fill="none"/>
+ <text x="54" y="21" fill="white" font-family="Georgia,serif" font-size="22">Livermore</text>
+ <text x="55" y="37" fill="#9ed6d1" font-family="Arial,sans-serif" font-size="10" letter-spacing="2.5">RESEARCH LAB</text>
+</svg>

@@ -1,1 +1,7 @@
 .env
+
+# Local embedding cache and SQLite transaction files
+/processed_data/embeddings.sqlite3
+/processed_data/embeddings.sqlite3-journal
+/processed_data/embeddings.sqlite3-wal
+/processed_data/embeddings.sqlite3-shm

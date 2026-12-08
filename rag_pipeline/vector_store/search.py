@@ -23,20 +23,28 @@ QUESTIONS = {
 
 
 def query(client, vector, top_k, category):
-    condition = None
-    if category:
-        condition = models.Filter(must=[
-            models.FieldCondition(key="category", match=models.MatchValue(value=category))
-        ])
-    hits = client.query_points(COLLECTION, query=vector, query_filter=condition,
-                               limit=top_k, with_payload=True, with_vectors=False).points
-    results = []
-    for hit in hits:
-        payload = hit.payload
-        if point_id(payload["chunk_id"]) != hit.id or (category and payload["category"] != category):
-            raise RuntimeError("Search returned an inconsistent point ID or category")
-        results.append({"point_id": hit.id, "score": hit.score, "payload": payload})
-    return results
+    # Keep navigation blocks in storage for provenance. Only evidence enters retrieval.
+    must = [models.FieldCondition(key="category", match=models.MatchValue(value=category))] if category else []
+    condition = models.Filter(must=must, must_not=[
+        models.FieldCondition(key="retrieval_excluded", match=models.MatchValue(value=True))
+    ])
+    limit = top_k
+    while True:
+        hits = client.query_points(COLLECTION, query=vector, query_filter=condition,
+                                   limit=limit, with_payload=True, with_vectors=False).points
+        results = {}
+        for hit in hits:
+            payload = hit.payload
+            if point_id(payload["chunk_id"]) != hit.id or (category and payload["category"] != category):
+                raise RuntimeError("Search returned an inconsistent point ID or category")
+            # Keep the highest-ranked matching source, even if its equivalent has a different topic.
+            key = payload.get("duplicate_of") or payload["chunk_id"]
+            results.setdefault(key, {"point_id": hit.id, "score": hit.score, "payload": payload})
+            if len(results) == top_k:
+                break
+        if len(results) == top_k or len(hits) < limit:
+            return list(results.values())
+        limit *= 2
 
 
 def search(question, top_k=5, category=None):

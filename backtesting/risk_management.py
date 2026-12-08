@@ -36,6 +36,10 @@ def allocation(strategy: str, rnn: float, lstm: float, weighted: float, risk: Ri
             }[strategy],
         )
     size = risk.sizes[votes] if strategy in ("S07", "S08") else 1.0
+    return entry_budget(risk, size)
+
+
+def entry_budget(risk: Risk, size: float) -> tuple:
     weight = min(risk.exposure, 1 - risk.reserve) * size
     return weight, "" if weight else "zero_allocation"
 
@@ -59,7 +63,11 @@ def simulate(
         raise ValueError("Require ordered, unique trading sessions")
     if strategy not in IDS or not 0 < capital < np.inf:
         raise ValueError("Invalid strategy or capital")
-    required = ["Open", "High", "Low", "Close", "atr", "rnn", "lstm", "weighted", "entry", "exit"]
+    required = ["Open", "High", "Low", "Close", "atr", "entry", "exit"]
+    # The benchmark and breakout rule are independent of neural forecasts.
+    baseline = strategy in ("S01", "S02")
+    if not baseline:
+        required.extend(["rnn", "lstm", "weighted"])
     if not np.isfinite(frame[required].to_numpy(float)).all() or frame[required].isna().any().any():
         raise ValueError("Invalid decision or bar")
     protected = strategy == "S08"
@@ -85,6 +93,8 @@ def simulate(
         elif candidate:
             if halted:
                 reject = "drawdown_halt"
+            elif baseline:
+                weight, reject = entry_budget(risk, 1.0)
             else:
                 weight, reject = allocation(strategy, row.rnn, row.lstm, row.weighted, risk)
             if weight:
