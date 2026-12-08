@@ -1,0 +1,32 @@
+[
+  {
+    "study": "experiments/results/replication/AAPL",
+    "checkpoints_reused": 14,
+    "forecast_and_ledger_exact_match": true
+  },
+  {
+    "study": "experiments/results/panel/AAPL",
+    "checkpoints_reused": 56,
+    "forecast_and_ledger_exact_match": true
+  },
+  {
+    "study": "experiments/results/panel/MSFT",
+    "checkpoints_reused": 56,
+    "forecast_and_ledger_exact_match": true
+  },
+  {
+    "study": "experiments/results/panel/NVDA",
+    "checkpoints_reused": 56,
+    "forecast_and_ledger_exact_match": true
+  },
+  {
+    "study": "experiments/results/panel/QQQ",
+    "checkpoints_reused": 56,
+    "forecast_and_ledger_exact_match": true
+  },
+  {
+    "study": "experiments/results/panel/SPY",
+    "checkpoints_reused": 56,
+    "forecast_and_ledger_exact_match": true
+  }
+]

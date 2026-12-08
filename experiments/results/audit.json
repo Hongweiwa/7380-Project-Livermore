@@ -1,0 +1,70 @@
+{
+  "original": {
+    "rnn": {
+      "breakouts": 23,
+      "bullish": 34,
+      "accepted": 0,
+      "bias": -0.7341327142894661,
+      "breakout_median": -0.006087257855521222,
+      "best_breakout": -0.0006748845299037187,
+      "above_training_max": 83,
+      "origin_scaled_min": 1.0927512407963829,
+      "origin_scaled_max": 1.4019725086160777
+    },
+    "lstm": {
+      "breakouts": 23,
+      "bullish": 2,
+      "accepted": 0,
+      "bias": -11.264976383834043,
+      "breakout_median": -0.07195988845453272,
+      "best_breakout": -0.036653457862425354,
+      "above_training_max": 83,
+      "origin_scaled_min": 1.0927512407963829,
+      "origin_scaled_max": 1.4019725086160777
+    }
+  },
+  "verified": [
+    {
+      "symbol": "AAPL",
+      "sessions": 83,
+      "folds": 1,
+      "fits": 14,
+      "strategies": 8
+    },
+    {
+      "symbol": "AAPL",
+      "sessions": 1003,
+      "folds": 4,
+      "fits": 56,
+      "strategies": 8
+    },
+    {
+      "symbol": "NVDA",
+      "sessions": 1003,
+      "folds": 4,
+      "fits": 56,
+      "strategies": 8
+    },
+    {
+      "symbol": "MSFT",
+      "sessions": 1003,
+      "folds": 4,
+      "fits": 56,
+      "strategies": 8
+    },
+    {
+      "symbol": "SPY",
+      "sessions": 1003,
+      "folds": 4,
+      "fits": 56,
+      "strategies": 8
+    },
+    {
+      "symbol": "QQQ",
+      "sessions": 1003,
+      "folds": 4,
+      "fits": 56,
+      "strategies": 8
+    }
+  ]
+}

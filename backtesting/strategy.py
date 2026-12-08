@@ -14,8 +14,9 @@ Trade is the next-open fill and Position is exposure after that fill (0 or 1).
 An order on the final close stays unfilled. Open holdings are marked to market.
 
 Compound daily wealth from 1.0 and report maximum drawdown as the most negative
-close-to-peak return, including starting wealth. Assume full investment, zero
-cash yield, no fees, taxes or slippage. Adjusted prices include distributions.
+close-to-peak return, including starting wealth. This single-strategy interface
+assumes full investment, zero cash yield and no fees, taxes or slippage. For
+matched first-open execution and costs across five portfolios use hybrid_strategy.
 """
 import argparse
 import json
@@ -24,11 +25,11 @@ import numpy as np
 import pandas as pd
 
 
-def download_prices(symbol, start, end):
+def download_prices(symbol, start, end, history_days=400):
     import yfinance as yf
 
     # Allow for nontrading days before the first requested 200-session average.
-    history_start = start - pd.Timedelta(days=400)
+    history_start = start - pd.Timedelta(days=history_days)
     prices = yf.download(symbol, start=history_start, end=end, auto_adjust=True,
                          progress=False, threads=False)
     if prices.empty:
@@ -54,17 +55,19 @@ def trading_days(prices, end):
     return frame
 
 
-def run_backtest(symbol, start_date, end_date, prices=None):
-    """Return decimal summary metrics and a daily DataFrame. Pass prices for offline use."""
+def request_dates(symbol, start_date, end_date):
     symbol = symbol.strip().upper()
     if not symbol or any(c.isspace() or c == "," for c in symbol):
         raise ValueError("Provide one stock symbol")
     start, end = (pd.Timestamp(d).tz_localize(None).normalize() for d in (start_date, end_date))
     if not start < end:
         raise ValueError("Start date must precede the exclusive end date")
-    if prices is None:
-        prices = download_prices(symbol, start, end)
-    frame = trading_days(prices, end)
+    return symbol, start, end
+
+
+def indicators(prices):
+    """Both averages include the decision close. Breakout ranges end one day earlier."""
+    frame = prices.copy()
     close = frame["Close"]
     frame["50MA"] = close.rolling(50).mean()
     frame["200MA"] = close.rolling(200).mean()
@@ -72,37 +75,79 @@ def run_backtest(symbol, start_date, end_date, prices=None):
     frame["20High"] = prior.max()
     frame["20Low"] = prior.min()
 
+    frame["entry"] = ((close > frame["20High"]) & (close > frame["50MA"])
+                      & (close > frame["200MA"]))
+    frame["exit"] = close < frame["20Low"]
+    return frame
+
+
+def notebook_reproduction(prices: pd.DataFrame) -> pd.DataFrame:
+    """Reproduce the assignment plot for audit only. It uses same-close information."""
+    f = indicators(prices)
+    position = f.entry.astype(int) - f.exit.astype(int)
+    daily = f.Close.pct_change(fill_method=None)
+    return pd.DataFrame({"Position": position, "Buy-and-Hold Return": daily,
+                         "Strategy Return": daily*position,
+                         "Buy-and-Hold Cumulative": daily.cumsum(),
+                         "Strategy Cumulative": (daily*position).cumsum()})
+
+
+def positions(enter, exit_long):
+    """An exit always wins. Neutral observations carry the previous target."""
+    target = pd.Series(np.nan, index=enter.index)
+    target.loc[enter] = 1
+    target.loc[exit_long] = 0
+    return target.ffill().fillna(0).astype(int)
+
+
+def open_returns(opening, close, previous_close, position, cost_bps=0):
+    """Start in cash. Apply a one-way wealth haircut only on a change at the open."""
+    if not np.isfinite(cost_bps) or not 0 <= cost_bps < 10000:
+        raise ValueError("cost_bps must be in [0, 10000)")
+    previous = position.shift(1, fill_value=0)
+    trade = position - previous
+    overnight = (opening / previous_close).where(previous == 1, 1.0)
+    intraday = (close / opening).where(position == 1, 1.0)
+    net = overnight * (1 - trade.abs() * cost_bps / 10000) * intraday
+    return trade, net - 1
+
+
+def performance(returns):
+    """Decimal returns, signed drawdown and annualized daily Sharpe at zero cash rate."""
+    wealth = (1 + returns).cumprod()
+    drawdown = wealth / wealth.cummax().clip(lower=1.0) - 1
+    volatility = returns.std(ddof=1)
+    sharpe = float(np.sqrt(252) * returns.mean() / volatility) if volatility > 0 else None
+    return wealth - 1, drawdown, dict(cumulative_return=float(wealth.iloc[-1] - 1),
+                                     maximum_drawdown=float(drawdown.min()), sharpe_ratio=sharpe)
+
+
+def run_backtest(symbol, start_date, end_date, prices=None):
+    """Return decimal summary metrics and a daily DataFrame. Pass prices for offline use."""
+    symbol, start, end = request_dates(symbol, start_date, end_date)
+    if prices is None:
+        prices = download_prices(symbol, start, end)
+    frame = trading_days(prices, end)
+    frame = indicators(frame)
     daily = frame.loc[start:].copy()
     if daily.empty:
         raise ValueError("No trading sessions in the requested date range")
     close = daily["Close"]
-    opening = daily["Open"]
-    enter = (close > daily["20High"]) & (close > daily["50MA"]) & (close > daily["200MA"])
-    exit_long = close < daily["20Low"]
-    target = pd.Series(np.nan, index=daily.index)
-    target.loc[enter] = 1
-    target.loc[exit_long] = 0
-    target = target.ffill().fillna(0).astype(int)
+    target = positions(daily.pop("entry"), daily.pop("exit"))
     position = target.shift(1, fill_value=0)
-    previous = position.shift(1, fill_value=0)
     daily["Signal"] = target - position
-    daily["Trade"] = position - previous
     daily["Position"] = position
-
-    # The old position earns the overnight gap, the new one the intraday move.
-    overnight = (opening / close.shift(1)).where(previous == 1, 1.0)
-    intraday = (close / opening).where(position == 1, 1.0)
-    daily["strategy_return"] = overnight * intraday - 1
+    daily["Trade"], daily["strategy_return"] = open_returns(
+        daily["Open"], close, close.shift(1), position)
     daily["buy_and_hold_return"] = close.pct_change(fill_method=None).fillna(0.0)
 
     result = {"symbol": symbol, "daily": daily}
     for name in ("strategy", "buy_and_hold"):
-        wealth = (1 + daily[f"{name}_return"]).cumprod()
-        drawdown = wealth / wealth.cummax().clip(lower=1.0) - 1
-        daily[f"{name}_cumulative_return"] = wealth - 1
+        cumulative, drawdown, metrics = performance(daily[f"{name}_return"])
+        daily[f"{name}_cumulative_return"] = cumulative
         daily[f"{name}_drawdown"] = drawdown
-        result[f"{name}_return"] = float(wealth.iloc[-1] - 1)
-        result[f"{name}_max_drawdown"] = float(drawdown.min())
+        result[f"{name}_return"] = metrics["cumulative_return"]
+        result[f"{name}_max_drawdown"] = metrics["maximum_drawdown"]
     return result
 
 
